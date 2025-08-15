@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookie AI</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}" />
+</head>
+<body>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    <script>
+        window.onload = function () {
+            const flashes = document.querySelectorAll('.flash');
+            flashes.forEach(flash => {
+                setTimeout(() => {
+                    flash.style.display = 'none';
+                }, 2000); 
+            });
+        };
+</script>
+
+
+    <div class="container">
+
+        <div class="text">
+            <img src="https://cdn-icons-png.flaticon.com/512/1055/1055646.png" alt="Bookie AI Logo" class="logo"/>
+            <span class="title">Bookie AI</span>
+            <p>Welcome to Bookie AI, your personal book assistant. How may I assist you?</p>
+        </div>
+    </div>
+
+
+
+    <div class="result">
+        {% if answer %}
+            <h2>Query:</h2>
+            <span class="new">{{ query }}</span>
+            <h3>Answer:</h3>
+            <span class="new">{{ answer}}</span>
+        {% else %}
+            <span class="new">No results found.</span>
+        {% endif %}
+    </div>
+    <form class="search-form" action="/search" method="post">
+        <div class="search">
+            <div class="search-input-wrapper">
+                <input type="text" placeholder="Type your query here" name="query" class="query">
+                <span class="attach-icon" onclick="document.getElementById('fileUpload').click();"">+</span> </div>
+            <input type="file" id="fileUpload" style="display: none;" />
+            <button class="btn3">Search</button>
+        </div>
+    </form>
+    
+    <ul>
+        <li>
+            <p>
+                THIS MODEL FOCUSES ON ONLY THE BOOKS OF ENGINEERING..
+            </p>
+        </li>
+    </ul>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookie AI</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}" />
+</head>
+<body >
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="container">
+
+        <div class="text">
+            <img src="https://cdn-icons-png.flaticon.com/512/1055/1055646.png" alt="Bookie AI Logo" class="logo"/>
+            <span class="title">Bookie AI</span>
+            <p>Welcome to Bookie AI, your personal book assistant. How may I assist you?</p>
+        </div>
+    </div>
+    <div class="container">
+        <div class="text">
+            <a href="{{ url_for('login_page') }}" class="btn">Log in</a>
+            <a href="{{ url_for('signup_page' )}}" class="btn">Sign in</a>
+        </div>
+    </div>

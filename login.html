@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookie AI</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}" />
+</head>
+<body>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    <script>
+        window.onload = function () {
+            const flashes = document.querySelectorAll('.flash');
+            flashes.forEach(flash => {
+                setTimeout(() => {
+                    flash.style.display = 'none';
+                }, 2000); 
+            });
+        };
+</script>
+<form class="details" action="{{url_for('login')}}" method="post" >
+        <input type="email" name="email" placeholder="                EMAIL"/>
+        <input type="text" name="password" placeholder="             PASSWORD"/>
+        <button type ="submit" class="btn1">Login</button>
+        <p>Don't have an account? <a href="{{ url_for('signup_page') }}">Sign up</a></p>
+        <p class="link-text"><a href="{{ url_for('index') }}">Back to Home</a></p>
+</form>
